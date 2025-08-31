@@ -1,0 +1,103 @@
+#inserting node at nth position
+#deleting nth node
+
+class Node:
+    def __init__(self, val):
+        self.val = val
+        self.next = None
+
+class SingleLinkedList:
+    def __init__(self):
+        self.root = None
+
+    def addNewNode(self, i):
+        n = Node(i)
+        if self.root is None:
+            self.root = n
+        else:
+            temp = self.root
+            while temp.next is not None:
+                temp = temp.next
+            temp.next = n
+
+    def addAfterNth(self, val, pos):
+        n = Node(val)
+        temp = self.root
+        count = 1
+        while temp is not None and count < pos:
+            temp = temp.next
+            count += 1
+
+        if temp is None:
+            print("Position out of range")
+        else:
+            n.next = temp.next
+            temp.next = n
+
+    def deleteAtNth(self, pos):
+        if self.root is None:
+            print("List is empty")
+            return
+
+        if pos == 1:
+            self.root = self.root.next
+            return
+
+        temp = self.root
+        count = 1
+        prev = None
+
+        while temp is not None and count < pos:
+            prev = temp
+            temp = temp.next
+            count += 1
+
+        if temp is None:
+            print("Position out of range")
+        else:
+            prev.next = temp.next
+
+    def display(self):
+        temp = self.root
+        while temp is not None:
+            print(str(temp.val) + " -> ", end="")
+            temp = temp.next
+        print("None")
+
+
+
+s = SingleLinkedList()
+s.addNewNode(10)
+s.addNewNode(20)
+s.addNewNode(30)
+
+print("Before insertion:")
+s.display()
+
+s.addAfterNth(15, 1)
+s.addAfterNth(25, 3)
+print("After insertion:")
+s.display()
+s.deleteAtNth(2)
+print("After deleting 2nd node:")
+s.display()
+
+s.deleteAtNth(1)
+print("After deleting 1st node:")
+s.display()
+
+s.deleteAtNth(5)
+
+output:
+
+
+Before insertion:
+10 -> 20 -> 30 -> None
+After insertion:
+10 -> 15 -> 20 -> 25 -> 30 -> None
+After deleting 2nd node:
+10 -> 20 -> 25 -> 30 -> None
+After deleting 1st node:
+20 -> 25 -> 30 -> None
+Position out of range
+
